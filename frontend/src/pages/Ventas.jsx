@@ -11,6 +11,7 @@ import { useForm } from "../hooks/useForm";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useStore } from "../data/store";
 import { dinero, fechaHora, hoyISO, num, plural, redondear } from "../utils/format";
+import { calcularCambio, calcularVenta } from "../utils/venta";
 
 const INICIAL = { pago: "Efectivo", monto: "", mTarjeta: "", mTransf: "", mEfectivo: "" };
 
@@ -45,17 +46,11 @@ export default function Ventas() {
   }, [paso, carrito.length, setParams]);
 
   const etiqueta = (p) => `${p.titulo} — ${p.isbn}`;
-  const lineas = carrito.map((c) => {
+  const base = carrito.map((c) => {
     const p = productos.find((x) => x.id === c.productoId);
-    const cant = num(c.cantidad);
-    return { ...c, id: c.productoId, p, cant, sub: redondear((Number.isFinite(cant) ? cant : 0) * p.precio) };
+    return { ...c, id: c.productoId, p, cant: num(c.cantidad) };
   });
-  const subtotal = redondear(lineas.reduce((s, l) => s + l.sub, 0));
-  const comics = lineas.filter((l) => l.p.tipo === "Cómic");
-  const unidadesComic = comics.reduce((s, l) => s + (l.cant || 0), 0);
-  const descuento = unidadesComic >= 5 ? redondear(comics.reduce((s, l) => s + l.sub, 0) * 0.1) : 0; // RN-008
-  const iva = redondear(lineas.filter((l) => l.p.tipo !== "Cómic").reduce((s, l) => s + l.sub, 0) * 0.16); // DN-02: IVA solo artículos
-  const total = redondear(subtotal - descuento + iva);
+  const { lineas, subtotal, descuento, iva, total } = calcularVenta(base);
 
   const pagosMixtos = (v) =>
     [["Tarjeta", v.mTarjeta], ["Transferencia", v.mTransf], ["Efectivo", v.mEfectivo]]
@@ -86,7 +81,7 @@ export default function Ventas() {
   };
   const f = useForm(INICIAL, validar);
   const pagado = f.valores.pago === "Mixto" ? redondear(pagosMixtos(f.valores).reduce((s, p) => s + p.monto, 0)) : num(f.valores.monto);
-  const cambio = Number.isFinite(pagado) && pagado > total ? redondear(pagado - total) : 0;
+  const cambio = calcularCambio(pagado, total);
 
   const agregar = () => {
     const q = busca.trim().toLowerCase();

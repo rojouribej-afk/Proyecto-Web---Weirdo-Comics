@@ -10,6 +10,7 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { useVistaEdicion } from "../hooks/useVistaEdicion";
 import { useStore } from "../data/store";
 import { dinero, estadoStock, idFmt, num } from "../utils/format";
+import { filtrarProductos } from "../utils/filtros";
 
 const INICIAL = { categoriaId: "", titulo: "", autor: "", imagen: "", costo: "", precio: "", isbn: "", stock: "0", min: "3", max: "" };
 
@@ -83,13 +84,7 @@ export default function Productos() {
   const [fStock, setFStock] = useState("");
   const [fActivo, setFActivo] = useState("activos");
   const visibles = useMemo(() => productos.filter((p) => (fActivo === "todos" ? true : fActivo === "activos" ? p.activo : !p.activo)), [productos, fActivo]);
-  const filtrados = useMemo(() => {
-    const q = busqueda.trim().toLowerCase();
-    return visibles.filter((p) =>
-      (!q || [p.titulo, p.autor, p.isbn].some((t) => (t ?? "").toLowerCase().includes(q))) &&
-      (!fCat || String(p.categoriaId) === fCat) &&
-      (!fStock || estadoStock(p).texto === fStock));
-  }, [visibles, busqueda, fCat, fStock]);
+  const filtrados = useMemo(() => filtrarProductos(productos, { q: busqueda, categoria: fCat, stock: fStock, activo: fActivo }), [productos, busqueda, fCat, fStock, fActivo]);
 
   const columnas = [
     { clave: "id", etiqueta: "ID", prioridad: "ter", nowrap: true, render: (p) => idFmt("P", p.id) },

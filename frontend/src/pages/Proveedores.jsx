@@ -10,10 +10,11 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { useVistaEdicion } from "../hooks/useVistaEdicion";
 import { useStore } from "../data/store";
 import { esCorreo } from "../utils/format";
+import { filtrarProveedores } from "../utils/filtros";
 
 const INICIAL = { empresa: "", rfc: "", telefono: "", email: "", direccion: "" };
 
-function validar(v) {
+export function validar(v) {
   const e = {};
   if (!v.empresa.trim()) e.empresa = "Escribe el nombre de la empresa";
   if (!v.rfc.trim()) e.rfc = "Escribe el RFC/CNT del proveedor";
@@ -84,14 +85,7 @@ export default function Proveedores() {
 
   const [fEstado, setFEstado] = useState("");
   const [fPed, setFPed] = useState("");
-  const enCurso = useMemo(() => new Set(pedidos.filter((x) => x.estado !== "Recibido").map((x) => x.proveedorId)), [pedidos]);
-  const filtrados = useMemo(() => {
-    const q = busqueda.trim().toLowerCase();
-    return proveedores.filter((p) =>
-      (!q || [p.empresa, p.direccion, p.email, p.rfc].some((t) => t.toLowerCase().includes(q))) &&
-      (!fEstado || (fEstado === "activo") === p.activo) &&
-      (!fPed || (fPed === "con") === enCurso.has(p.id)));
-  }, [proveedores, busqueda, fEstado, fPed, enCurso]);
+  const filtrados = useMemo(() => filtrarProveedores(proveedores, pedidos, { q: busqueda, estado: fEstado, pedidosEnCurso: fPed }), [proveedores, pedidos, busqueda, fEstado, fPed]);
 
   const columnas = [
     { clave: "empresa", etiqueta: "Empresa" },

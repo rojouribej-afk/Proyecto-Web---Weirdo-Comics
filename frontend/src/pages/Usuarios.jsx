@@ -9,6 +9,7 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { useVistaEdicion } from "../hooks/useVistaEdicion";
 import { useStore } from "../data/store";
 import { esCorreo, idFmt } from "../utils/format";
+import { filtrarUsuarios } from "../utils/filtros";
 
 const INICIAL = { nombre: "", correo: "", rolId: "", password: "", password2: "" };
 
@@ -78,13 +79,7 @@ export default function Usuarios() {
 
   const [fRol, setFRol] = useState("");
   const [fEstado, setFEstado] = useState("");
-  const filtrados = useMemo(() => {
-    const q = busqueda.trim().toLowerCase();
-    return usuarios.filter((u) =>
-      (!q || [u.nombre, u.correo, u.rol].some((t) => t.toLowerCase().includes(q))) &&
-      (!fRol || u.rol === fRol) &&
-      (!fEstado || (fEstado === "activo" ? u.activo : fEstado === "inactivo" ? !u.activo : u.requiereCambio)));
-  }, [usuarios, busqueda, fRol, fEstado]);
+  const filtrados = useMemo(() => filtrarUsuarios(usuarios, { q: busqueda, rol: fRol, estado: fEstado }), [usuarios, busqueda, fRol, fEstado]);
 
   const columnas = [
     { clave: "id", etiqueta: "ID", prioridad: "ter", nowrap: true, render: (u) => idFmt("U", u.id) },
