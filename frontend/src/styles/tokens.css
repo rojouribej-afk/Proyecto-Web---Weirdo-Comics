@@ -1,0 +1,72 @@
+/* ═════════════ Tokens de diseño — única fuente de valores ═════════════
+   Identidad original: azul #2f5a8f / #35629a, rojo #c00000, fondo gris azulado.
+   Escala de espaciado base 4 · breakpoints: 1024 (tablet), 900 (stepper), 800 (móvil), 640 (compacto). */
+:root {
+  /* Color: marca */
+  --azul: #2f5a8f;
+  --azul-hover: #264b77;
+  --azul-barra: #35629a;
+  --azul-suave: #eaf0f8;
+  --rojo: #c00000;
+  --rojo-hover: #9e0000;
+  --rojo-suave: #fdecea;
+  --rojo-borde: #f1b7b3;
+
+  /* Color: estados */
+  --verde: #1e6b34;
+  --verde-suave: #d4edda;
+  --verde-borde: #b7dfc1;
+  --ambar: #7a5a00;
+  --ambar-suave: #fff8e1;
+  --ambar-borde: #f5d676;
+  --info: #0d47a1;
+  --info-suave: #e3f2fd;
+  --info-borde: #bbdefb;
+  --neutro: #555;
+  --neutro-suave: #eceff1;
+  --neutro-borde: #cfd8dc;
+
+  /* Color: superficies y texto */
+  --fondo: #eef1f6;
+  --superficie: #fff;
+  --superficie-2: #f5f7fa;
+  --texto: #333;
+  --texto-fuerte: #222;
+  --texto-suave: #5f6b7a; /* sustituye al #aaa original (2.3:1 → 5.4:1) */
+  --borde: #dde2ea;
+  --borde-control: #b9c2cf;
+  --linea: #eee;
+
+  /* Espaciado */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Tipografía */
+  --fuente: "Inter", "Segoe UI", Arial, sans-serif;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 22px;
+  --fs-xl: 32px;
+
+  /* Forma y elevación */
+  --radio-sm: 4px;
+  --radio: 6px;
+  --radio-lg: 10px;
+  --sombra: 0 1px 6px rgba(0, 0, 0, 0.08);
+  --sombra-flotante: 0 12px 40px rgba(0, 0, 0, 0.3);
+
+  /* Controles y medidas */
+  --control: 40px;
+  --control-sm: 30px;
+  --menu-w: 190px;
+  --paso-w: 200px;
+  --foco: 3px solid var(--azul);
+  --anillo: 0 0 0 3px rgba(47, 90, 143, 0.25);
+  --anillo-error: 0 0 0 3px rgba(192, 0, 0, 0.2);
+}

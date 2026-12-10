@@ -1,0 +1,43 @@
+/* ═════════════ Reset, tipografía base y utilidades ═════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--fuente);
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--azul); }
+
+/* Un solo anillo de foco para todo; sobre azul oscuro se invierte */
+:focus-visible { outline: var(--foco); outline-offset: 2px; }
+.topbar :focus-visible { outline-color: #fff; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.saltar {
+  position: absolute; left: var(--sp-2); top: -48px; z-index: 2000;
+  background: #fff; color: var(--azul); padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radio-sm); font-weight: 700;
+}
+.saltar:focus { top: var(--sp-2); }
+
+/* Jerarquía de títulos (misma en todas las pantallas) */
+.contenido h2 { color: var(--azul); font-size: var(--fs-lg); font-weight: 800; line-height: 1.25; margin-bottom: var(--sp-4); }
+.contenido h3 { color: var(--texto-fuerte); font-size: var(--fs-md); font-weight: 700; margin-bottom: var(--sp-3); }
+
+.nota { color: var(--texto-suave); font-size: var(--fs-sm); }
+.nota--sep { margin-top: var(--sp-3); }
+.seccion { margin-top: var(--sp-6); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
