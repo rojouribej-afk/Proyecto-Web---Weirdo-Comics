@@ -1,0 +1,128 @@
+
+# ==========================================
+# ENVIRONMENT VARIABLES
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# PYTHON / FLASK
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+venv/
+.venv/
+env/
+ENV/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python packaging
+build/
+*.egg-info/
+.eggs/
+
+# ==========================================
+# NODE / REACT / VITE
+# ==========================================
+node_modules/
+dist/
+.vite/
+coverage/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# ==========================================
+# IDE / EDITORS
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# DATABASE LOCAL FILES
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+
+# ==========================================
+# DATABASE BACKUPS
+# ==========================================
+*.sql.bak
+*.dump
+*.backup
+
+# Ignore generated backups, but preserve SQL migrations
+backend/config/backups/*
+!backend/config/backups/README.md
+
+# ==========================================
+# SECRETS / CERTIFICATES
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+secrets/
+
+# ==========================================
+# TEMPORARY FILES
+# ==========================================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.cache/
+tmp/
+temp/
+
+# ==========================================
+# TESTS / REPORTS
+# ==========================================
+.nyc_output/
+junit.xml
+test-results/
+postman/
+.postman/
+
+
+# ==========================================
+# BACKEND TEMPORARY FILES
+# ==========================================
+instance/
+.flaskenv.local
+
